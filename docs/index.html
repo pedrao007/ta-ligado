@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tá Ligado: playground</title>
+<meta name="description" content="Escreva e rode programas em Tá Ligado, a linguagem de programação em gíria brasileira, direto no navegador.">
+<style>
+  :root {
+    --tinta: #14193f;
+    --papel: #f1f4fa;
+    --sol: #ffc93c;
+    --suave: #565f8a;
+    --linha: #d5dbec;
+    --erro: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--papel);
+    color: var(--tinta);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    padding: .9rem 1.25rem;
+    border-bottom: 1px solid var(--linha);
+  }
+  h1 {
+    margin: 0;
+    font: 800 2rem/1 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+    letter-spacing: -.02em;
+  }
+  header p { margin: 0 auto 0 0; color: var(--suave); font-size: .95rem; }
+  select, button {
+    font: inherit;
+    padding: .55rem .9rem;
+    border: 1.5px solid var(--tinta);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tinta);
+  }
+  button { background: var(--sol); font-weight: 700; cursor: pointer; }
+  button:hover { background: #ffd35e; }
+  :focus-visible { outline: 3px solid #5b7cff; outline-offset: 2px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  textarea, pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    border: 0;
+    resize: none;
+    font: 14px/1.6 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    tab-size: 2;
+  }
+  textarea { background: var(--tinta); color: #eaf0ff; caret-color: var(--sol); }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .erro { display: block; margin-top: .75rem; padding-left: .8rem; border-left: 3px solid var(--erro); color: var(--erro); }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 3fr 2fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tá Ligado</h1>
+  <p>Programe em gíria. Ctrl+Enter roda.</p>
+  <select id="exemplo" aria-label="Exemplos"></select>
+  <button id="rodar" type="button">Rodar</button>
+</header>
+<main>
+  <textarea id="codigo" spellcheck="false" aria-label="Código"></textarea>
+  <pre id="saida" aria-live="polite" aria-label="Saída"></pre>
+</main>
+<script src="examples.js"></script>
+<script src="taligado.js"></script>
+<script>
+  const codigo = document.getElementById('codigo');
+  const saida = document.getElementById('saida');
+  const seletor = document.getElementById('exemplo');
+
+  function rodar() {
+    const { output, error } = TaLigado.execute(codigo.value);
+    saida.textContent = output;
+    if (error) {
+      const el = document.createElement('span');
+      el.className = 'erro';
+      el.textContent = error;
+      saida.append(el);
+    }
+  }
+
+  function abrir(nome) {
+    codigo.value = TA_EXAMPLES[nome];
+    rodar();
+  }
+
+  for (const nome of Object.keys(TA_EXAMPLES)) seletor.add(new Option(nome, nome));
+  seletor.addEventListener('change', () => abrir(seletor.value));
+  document.getElementById('rodar').addEventListener('click', rodar);
+  codigo.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      rodar();
+    }
+  });
+
+  seletor.value = 'ola';
+  abrir('ola');
+</script>
+</body>
+</html>
