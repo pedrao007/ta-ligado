@@ -1,0 +1,36 @@
+{
+  "name": "ta-ligado",
+  "version": "0.1.0",
+  "description": "Tá Ligado: uma linguagem de programação em gíria brasileira, com compilador de bytecode e máquina virtual, feita do zero em TypeScript.",
+  "type": "module",
+  "bin": {
+    "taligado": "dist/cli.js"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "linguagem-de-programacao",
+    "interpretador",
+    "compilador",
+    "maquina-virtual",
+    "bytecode",
+    "typescript",
+    "pt-br"
+  ],
+  "author": "Pedro Gambetta",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
